@@ -18,11 +18,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: true
-      - uses: shivammathur/setup-php@b604ade2a87db23f8871b7182e69ec5e75effb45 # v2
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.4'
           coverage: none
-      - run: composer install --no-interaction
+      # Built against the lowest supported Statamic 6: the build embeds the export list of
+      # @statamic/cms, which changes between releases.
+      - run: composer update --no-interaction --prefer-lowest --with 'statamic/cms:^6.20'
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
           node-version: 24
